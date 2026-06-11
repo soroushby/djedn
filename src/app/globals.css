@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette */
+  --color-night: #14100e;
+  --color-espresso: #3a2519;
+  --color-amber: #e8a33d;
+  --color-brick: #c4502e;
+  --color-sand: #f0e5d0;
+  /* Lightened brick for form error text — clears WCAG AA (~6.5:1) on night. */
+  --color-error: #e8775a;
+
+  /* Typography — wired to next/font CSS variables set in layout.tsx */
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --font-body: var(--font-instrument), system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, monospace;
+
+  /* Custom animation utilities */
+  --animate-kenburns: kenburns 32s ease-in-out infinite alternate;
+  --animate-wave-pulse: wave-pulse 4.5s ease-in-out infinite;
+}
+
+@keyframes kenburns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(-1.5%, -1.5%, 0);
+  }
+}
+
+@keyframes wave-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-night);
+    color: var(--color-sand);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Offset anchored sections so the sticky nav doesn't cover their titles. */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+  #top {
+    scroll-margin-top: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-amber);
+    color: var(--color-night);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
